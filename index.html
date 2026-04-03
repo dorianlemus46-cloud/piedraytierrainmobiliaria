@@ -424,16 +424,46 @@
        WHATSAPP FLOAT
     ═══════════════════════════════════════ */
     .wa-float {
-      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90;
-      width: 3.25rem; height: 3.25rem; border-radius: 50%;
-      background: #22C55E;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px #22c55e45, 0 2px 6px oklch(0% 0 0 / 0.15);
-      text-decoration: none;
-      transition: transform 0.22s var(--ease), box-shadow 0.22s;
+      position: fixed; bottom: 1.75rem; right: 1.5rem; z-index: 90;
+      display: inline-flex; align-items: center; gap: 0.625rem;
+      padding: 0.875rem 1.375rem 0.875rem 1.125rem;
+      border-radius: 100px;
+      background: linear-gradient(135deg, #25D366 0%, #1aad52 100%);
+      box-shadow:
+        0 4px 20px rgba(34, 197, 94, 0.42),
+        0 8px 40px rgba(34, 197, 94, 0.18),
+        0 2px 8px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 rgba(255,255,255,0.22);
+      text-decoration: none; color: white;
+      font-family: var(--font-body); font-size: 0.875rem; font-weight: 600;
+      letter-spacing: 0.01em; white-space: nowrap;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s, opacity 0.22s;
     }
-    .wa-float:hover { transform: scale(1.08); box-shadow: 0 6px 28px #22c55e55; }
-    .wa-float:active { transform: scale(0.96); }
+    .wa-float::before {
+      content: '';
+      position: absolute; inset: -4px;
+      border-radius: inherit;
+      border: 2px solid rgba(37, 211, 102, 0.45);
+      animation: wa-pulse 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes wa-pulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      55%       { opacity: 0;    transform: scale(1.14); }
+    }
+    .wa-float:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 36px rgba(34, 197, 94, 0.52), 0 3px 12px rgba(0, 0, 0, 0.18);
+    }
+    .wa-float:hover::before { animation-play-state: paused; }
+    .wa-float:active { transform: scale(0.97) !important; }
+    .wa-float-label { font-size: 0.875rem; font-weight: 600; }
+
+    /* Colapsar etiqueta en pantallas muy pequeñas */
+    @media (max-width: 380px) {
+      .wa-float { padding: 0.875rem; border-radius: 50%; }
+      .wa-float-label { display: none; }
+    }
 
     /* ═══════════════════════════════════════
        MOBILE MENU
@@ -737,9 +767,10 @@
     #prop-modal {
       position: fixed; inset: 0; z-index: 200;
       background: var(--sand);
-      overflow-y: auto; overflow-x: hidden;
+      overflow-y: scroll; overflow-x: hidden;
       display: none;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     #prop-modal.is-open { display: block; }
 
@@ -956,6 +987,86 @@
 
     /* Estado inicial GSAP */
     .will-animate { opacity: 0; }
+
+    /* ═══════════════════════════════════════
+       MODAL SCROLL — FIX MOBILE
+    ═══════════════════════════════════════ */
+    #prop-modal {
+      /* sobreescribe overflow-y: auto con scroll para iOS */
+      overflow-y: scroll !important;
+      overscroll-behavior: contain;
+    }
+
+    /* ═══════════════════════════════════════
+       ARCH CAPTION — MOBILE FIX
+    ═══════════════════════════════════════ */
+    @media (max-width: 640px) {
+      .arch-caption {
+        font-size: 0.58rem;
+        letter-spacing: 0.07em;
+        padding: 0 0.5rem;
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       CURSOR — OCULTAR EN TOUCH
+    ═══════════════════════════════════════ */
+    @media (pointer: coarse), (hover: none) {
+      body { cursor: auto !important; }
+      #cursor, #cursor-ring { display: none !important; }
+      a, button, .btn, .pc-inner[data-prop], select, input, textarea { cursor: pointer !important; }
+    }
+
+    /* ═══════════════════════════════════════
+       SOCIAL MEDIA CONTACT SECTION
+    ═══════════════════════════════════════ */
+    .social-box {
+      background: white; border-radius: 16px; padding: 2.5rem 2.25rem;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 4px 28px oklch(30% 0.068 143 / 0.06),
+        0 1px 4px oklch(30% 0.068 143 / 0.04);
+    }
+    .social-box-title {
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+      color: var(--olive-d); letter-spacing: -0.015em; margin-bottom: 0.35rem;
+    }
+    .social-box-sub {
+      font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 2rem;
+    }
+    .sc-list { display: flex; flex-direction: column; gap: 0.875rem; margin-bottom: 2rem; }
+    .sc-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      text-decoration: none; color: var(--ink);
+      background: var(--sand);
+      transition: border-color 0.2s, background 0.2s, transform 0.22s var(--ease);
+    }
+    .sc-card:hover {
+      border-color: oklch(30% 0.068 143 / 0.22);
+      background: white;
+      transform: translateX(4px);
+    }
+    .sc-icon-wrap {
+      width: 2.75rem; height: 2.75rem; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sc-ig .sc-icon-wrap  { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; }
+    .sc-fb .sc-icon-wrap  { background: #1877F2; color: white; }
+    .sc-tiktok .sc-icon-wrap { background: oklch(14% 0.022 143); color: white; }
+    .sc-platform { font-size: 0.9375rem; font-weight: 600; color: var(--olive-d); line-height: 1.2; }
+    .sc-handle   { font-size: 0.8125rem; color: var(--muted); margin-top: 0.1rem; }
+    .sc-arrow    { margin-left: auto; color: var(--muted); flex-shrink: 0; transition: transform 0.2s var(--ease); }
+    .sc-card:hover .sc-arrow { transform: translateX(3px); color: var(--terra); }
+    .sc-divider  {
+      border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;
+    }
+    .sc-bottom-label {
+      font-size: 0.8rem; color: var(--muted); text-align: center; margin-bottom: 0.875rem;
+    }
   </style>
 </head>
 <body>
@@ -971,9 +1082,10 @@
 <a href="https://wa.me/524432158890?text=Hola%2C%20me%20interesa%20una%20asesor%C3%ADa%20inmobiliaria"
    target="_blank" rel="noopener noreferrer"
    class="wa-float" aria-label="Contactar por WhatsApp">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white" flex-shrink="0" aria-hidden="true">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
+  <span class="wa-float-label">¿Hablamos?</span>
 </a>
 
 <!-- Menú móvil -->
@@ -1003,7 +1115,7 @@
            width="44" height="44"
            style="width:44px;height:44px;object-fit:contain;filter:brightness(0) invert(1);transition:filter 0.45s" />
       <span id="nav-name"
-            style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:white;letter-spacing:-0.01em;transition:color 0.45s">
+            style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:white;letter-spacing:-0.01em;transition:color 0.45s;white-space:nowrap">
         Piedra y Tierra
       </span>
     </a>
@@ -1195,8 +1307,7 @@
         <div class="eyebrow will-animate">Propiedades destacadas</div>
         <h2 class="sh will-animate">Encuentra tu<br>próximo hogar</h2>
       </div>
-      <a href="https://wa.me/524432158890?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20todas%20las%20propiedades%20disponibles"
-         target="_blank" rel="noopener noreferrer"
+      <a href="/catalogo.html"
          class="btn btn-outline-olive will-animate">
         Ver todas
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -1459,6 +1570,18 @@
         <div class="tc-name">Lucía Fernández Torres</div>
         <div class="tc-loc">Lomas de Morelia</div>
       </div>
+      <div class="tc will-animate">
+        <div class="tc-stars" aria-label="5 estrellas">★★★★★</div>
+        <p class="tc-q">"Empezamos rentando por trabajo y terminamos comprando casa aquí. Ellos nos guiaron en todo: el vecindario, el precio, los trámites. No podríamos haber hecho esto sin su ayuda."</p>
+        <div class="tc-name">Patricia y Daniel Guerrero</div>
+        <div class="tc-loc">Vista Bella, Morelia</div>
+      </div>
+      <div class="tc will-animate">
+        <div class="tc-stars" aria-label="5 estrellas">★★★★★</div>
+        <p class="tc-q">"Como inversionista buscaba algo con plusvalía real, no solo un número bonito. Me mostraron datos, colonias en crecimiento, y cerramos en un local que ya generó retorno en el primer año."</p>
+        <div class="tc-name">Arq. Roberto Solís</div>
+        <div class="tc-loc">Inversionista, Morelia</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1477,15 +1600,6 @@
         <div style="margin-top:2.25rem">
           <div class="cinfo-item will-animate">
             <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-            </svg>
-            <div>
-              <div class="ci-label">Teléfono / WhatsApp</div>
-              <div class="ci-val"><a href="tel:+524432158890">443 215 8890</a></div>
-            </div>
-          </div>
-          <div class="cinfo-item will-animate">
-            <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
             </svg>
             <div>
@@ -1499,7 +1613,17 @@
             </svg>
             <div>
               <div class="ci-label">Dirección</div>
-              <div class="ci-val">Av. Madero Poniente 712<br>Centro Histórico, Morelia, Mich.</div>
+              <div class="ci-val">
+                Av. Madero Poniente 712<br>Centro Histórico, Morelia, Mich.
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Madero+Poniente+712,+Centro+Hist%C3%B3rico,+Morelia,+Michoac%C3%A1n"
+                   target="_blank" rel="noopener noreferrer"
+                   style="display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.5rem;font-size:0.8125rem;font-weight:600;color:var(--terra);text-decoration:none;transition:color 0.2s"
+                   onmouseover="this.style.color='var(--terra-l)'" onmouseout="this.style.color='var(--terra)'">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Ver en Google Maps
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+              </div>
             </div>
           </div>
           <div class="cinfo-item will-animate">
@@ -1522,54 +1646,74 @@
         </a>
       </div>
 
-      <!-- Formulario -->
+      <!-- Redes sociales -->
       <div class="will-animate">
-        <div class="form-box">
-          <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--olive-d);margin-bottom:0.3rem">
-            Envíanos un mensaje
-          </h3>
-          <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.875rem;line-height:1.6">
-            Te respondemos en menos de 24 horas hábiles.
+        <div class="social-box">
+          <h3 class="social-box-title">Síguenos en redes</h3>
+          <p class="social-box-sub">
+            Propiedades nuevas, consejos del mercado y novedades de Morelia. Todo en un solo lugar.
           </p>
-          <form action="https://formspree.io/f/xpwznbzr" method="POST"
-                style="display:flex;flex-direction:column;gap:1.125rem">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-              <div class="fl">
-                <label for="nombre">Nombre <span aria-hidden="true" style="color:var(--terra)">*</span></label>
-                <input class="fi" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="given-name" />
+
+          <div class="sc-list">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/piedratierra.mx"
+               target="_blank" rel="noopener noreferrer"
+               class="sc-card sc-ig" aria-label="Seguir en Instagram">
+              <div class="sc-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
               </div>
-              <div class="fl">
-                <label for="tel">Teléfono</label>
-                <input class="fi" type="tel" id="tel" name="telefono" placeholder="443 000 0000" autocomplete="tel" />
+              <div style="flex:1;min-width:0">
+                <div class="sc-platform">Instagram</div>
+                <div class="sc-handle">@piedratierra.mx</div>
               </div>
-            </div>
-            <div class="fl">
-              <label for="email">Correo <span aria-hidden="true" style="color:var(--terra)">*</span></label>
-              <input class="fi" type="email" id="email" name="email" placeholder="tu@correo.com" required autocomplete="email" />
-            </div>
-            <div class="fl">
-              <label for="interes">¿Qué te interesa?</label>
-              <select class="fi" id="interes" name="interes">
-                <option value="">Selecciona una opción</option>
-                <option>Comprar una propiedad</option>
-                <option>Vender mi propiedad</option>
-                <option>Rentar una propiedad</option>
-                <option>Local o espacio comercial</option>
-                <option>Avalúo de propiedad</option>
-                <option>Asesoría general</option>
-              </select>
-            </div>
-            <div class="fl">
-              <label for="msg">Mensaje</label>
-              <textarea class="fi" id="msg" name="mensaje" placeholder="Cuéntanos qué buscas..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-olive" style="justify-content:center;padding:0.9rem">
-              Enviar mensaje
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
-          </form>
+              <svg class="sc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/PiedrayTierraInmobiliariaMorelia"
+               target="_blank" rel="noopener noreferrer"
+               class="sc-card sc-fb" aria-label="Seguir en Facebook">
+              <div class="sc-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div class="sc-platform">Facebook</div>
+                <div class="sc-handle">Piedra y Tierra Inmobiliaria</div>
+              </div>
+              <svg class="sc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@piedratierra.mx"
+               target="_blank" rel="noopener noreferrer"
+               class="sc-card sc-tiktok" aria-label="Seguir en TikTok">
+              <div class="sc-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.26 8.26 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/>
+                </svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div class="sc-platform">TikTok</div>
+                <div class="sc-handle">@piedratierra.mx</div>
+              </div>
+              <svg class="sc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <hr class="sc-divider">
+          <p class="sc-bottom-label">¿Prefieres contacto directo?</p>
+          <a href="https://wa.me/524432158890?text=Hola%2C%20me%20interesa%20una%20asesor%C3%ADa%20inmobiliaria"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-wa" style="width:100%;justify-content:center;padding:0.9rem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Escribir por WhatsApp
+          </a>
         </div>
       </div>
     </div>
@@ -1753,29 +1897,34 @@
   /* Verificar preferencia de movimiento reducido */
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── 1. Lenis smooth scroll ── */
-  const lenis = new Lenis({
-    lerp:           0.10,   /* default Lenis — más responsivo que 0.085 */
-    smoothWheel:    true,
-    wheelMultiplier: 0.90,  /* control más fino en trackpad/rueda */
-    touchMultiplier: 1.20,  /* táctil más natural */
-  });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  /* ── 1. Scroll setup ──
+     Desktop (pointer:fine) → scroll nativo, ScrollTrigger trabaja directo con window.
+     Mobile/touch           → Lenis para scroll suave táctil.
+  */
+  const isPointerFine = window.matchMedia('(pointer: fine)').matches;
+  let lenis = null;
   gsap.ticker.lagSmoothing(0);
+
+  if (!isPointerFine) {
+    lenis = new Lenis({ lerp: 0.10, touchMultiplier: 1.20 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+  }
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ── 2. Custom cursor ── */
-  const cursor = document.getElementById('cursor');
-  const ring   = document.getElementById('cursor-ring');
-  window.addEventListener('mousemove', (e) => {
-    gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0, overwrite: true });
-    gsap.to(ring,   { x: e.clientX, y: e.clientY, duration: 0.18, ease: 'power2.out', overwrite: true });
-  });
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => gsap.to(ring, { scale: 1.75, duration: 0.22 }));
-    el.addEventListener('mouseleave', () => gsap.to(ring, { scale: 1,    duration: 0.22 }));
-  });
+  /* ── 2. Custom cursor (desktop/mouse only) ── */
+  if (isPointerFine) {
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursor-ring');
+    window.addEventListener('mousemove', (e) => {
+      gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0, overwrite: true });
+      gsap.to(ring,   { x: e.clientX, y: e.clientY, duration: 0.18, ease: 'power2.out', overwrite: true });
+    });
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => gsap.to(ring, { scale: 1.75, duration: 0.22 }));
+      el.addEventListener('mouseleave', () => gsap.to(ring, { scale: 1,    duration: 0.22 }));
+    });
+  }
 
   /* ── 3. Navbar scroll ── */
   const navbar  = document.getElementById('navbar');
@@ -1911,9 +2060,11 @@
     els.forEach(el => {
       const target = parseInt(el.dataset.count);
       const suffix = el.dataset.suffix || '';
+      /* 500+ tarda ~3s; valores medianos ~2s; valores pequeños ~1.4s */
+      const duration = target >= 200 ? 3.0 : target >= 50 ? 2.0 : 1.4;
       const obj = { n: 0 };
       gsap.to(obj, {
-        n: target, duration: 2.2, ease: 'power2.out',
+        n: target, duration, ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         onUpdate() { el.textContent = Math.round(obj.n) + suffix; }
       });
@@ -2088,11 +2239,14 @@
     document.getElementById('pm-wa-btn').href = waUrl;
     document.getElementById('pm-wa-mob').href = waUrl;
 
-    // Open
+    // Open — fix body scroll (iOS-safe)
+    const scrollY = window.scrollY;
     modal.classList.add('is-open');
     modal.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-    if (typeof lenis !== 'undefined') lenis.stop();
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + scrollY + 'px';
+    document.body.style.width = '100%';
+    if (lenis) lenis.stop();
     history.pushState({ prop: id }, '', '#prop-' + id);
     document.getElementById('pm-close').focus();
   }
@@ -2100,8 +2254,12 @@
   function closeProp() {
     const modal = document.getElementById('prop-modal');
     modal.classList.remove('is-open');
-    document.body.style.overflow = '';
-    if (typeof lenis !== 'undefined') lenis.start();
+    const top = document.body.style.top;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo(0, parseInt(top || '0') * -1);
+    if (lenis) lenis.start();
     if (history.state && history.state.prop) history.back();
   }
 
@@ -2119,8 +2277,12 @@
     const modal = document.getElementById('prop-modal');
     if (modal.classList.contains('is-open')) {
       modal.classList.remove('is-open');
-      document.body.style.overflow = '';
-      if (typeof lenis !== 'undefined') lenis.start();
+      const top = document.body.style.top;
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, parseInt(top || '0') * -1);
+      if (lenis) lenis.start();
     }
   });
 

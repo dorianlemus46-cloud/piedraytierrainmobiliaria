@@ -37,6 +37,7 @@ yarn-error.log*
 playwright-cli-screenshots/
 *.png
 !docs/**/*.png
+!componentesdemarca/**/*.png
 
 # Claude Code internal files
 .claude/
