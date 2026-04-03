@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piedra y Tierra Inmobiliaria — Tu hogar en Michoacán, hecho realidad</title>
+  <meta name="description" content="Agencia inmobiliaria en Morelia, Michoacán. Compra, venta y renta de propiedades residenciales y comerciales con más de 10 años de experiencia." />
+  <meta property="og:title" content="Piedra y Tierra Inmobiliaria — Morelia, Michoacán" />
+  <meta property="og:description" content="Tu hogar en Michoacán, hecho realidad. Expertos en bienes raíces en Morelia." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --olive:      oklch(30% 0.068 143);
+      --olive-l:    oklch(42% 0.072 143);
+      --olive-d:    oklch(19% 0.048 143);
+      --hero-bg:    oklch(16.5% 0.040 143);
+      --sand:       oklch(97.5% 0.012 87);
+      --sand-2:     oklch(93% 0.018 87);
+      --sand-3:     oklch(88% 0.024 87);
+      --terra:      oklch(53% 0.178 36);
+      --terra-l:    oklch(65% 0.160 36);
+      --gold:       oklch(76% 0.130 82);
+      --gold-d:     oklch(66% 0.115 82);
+      --ink:        oklch(14% 0.022 143);
+      --muted:      oklch(50% 0.028 143);
+      --border:     oklch(32% 0.068 143 / 0.11);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Figtree', system-ui, sans-serif;
+      --ease:         cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ═══════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--sand);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; left: -9999px; top: 1rem; z-index: 9999;
+      background: var(--olive); color: white; padding: 0.5rem 1.25rem;
+      border-radius: 4px; font-size: 0.875rem; text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    /* ═══════════════════════════════════════
+       GRAIN TEXTURE
+    ═══════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.025; pointer-events: none; z-index: 9000;
+    }
+
+    /* ═══════════════════════════════════════
+       CUSTOM CURSOR
+    ═══════════════════════════════════════ */
+    #cursor {
+      position: fixed; width: 8px; height: 8px;
+      background: var(--terra); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+    #cursor-ring {
+      position: fixed; width: 36px; height: 36px;
+      border: 1.5px solid oklch(53% 0.178 36 / 0.35);
+      border-radius: 50%; pointer-events: none; z-index: 9997;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ═══════════════════════════════════════
+       TYPOGRAPHY
+    ═══════════════════════════════════════ */
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.05; }
+    p { line-height: 1.72; }
+
+    /* ═══════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.375rem 0;
+      transition: background 0.45s var(--ease), padding 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    }
+    #navbar.solid {
+      background: oklch(97.5% 0.012 87 / 0.97);
+      backdrop-filter: blur(12px) saturate(1.4);
+      -webkit-backdrop-filter: blur(12px) saturate(1.4);
+      padding: 0.875rem 0;
+      box-shadow: 0 1px 0 var(--border), 0 6px 32px oklch(30% 0.068 143 / 0.05);
+    }
+    .nav-link {
+      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em;
+      color: oklch(96% 0.01 87 / 0.80); text-decoration: none;
+      padding: 0.25rem 0; position: relative;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 100%; height: 1px;
+      background: var(--terra-l); transition: right 0.3s var(--ease);
+    }
+    .nav-link:hover { color: white; }
+    .nav-link:hover::after { right: 0; }
+    #navbar.solid .nav-link { color: var(--muted); }
+    #navbar.solid .nav-link:hover { color: var(--olive); }
+    #navbar.solid .nav-link::after { background: var(--terra); }
+    #hamburger { display: none; }
+    @media (max-width: 1023px) { #hamburger { display: flex !important; } }
+
+    /* ═══════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-body); font-size: 0.875rem; font-weight: 600;
+      letter-spacing: 0.02em; padding: 0.75rem 1.5rem; border-radius: 6px;
+      border: none; text-decoration: none; cursor: none;
+      transition: transform 0.18s var(--ease), background 0.2s, box-shadow 0.2s, border-color 0.2s;
+      min-height: 44px;
+    }
+    .btn:active { transform: scale(0.97) !important; }
+
+    .btn-terra { background: var(--terra); color: white; }
+    .btn-terra:hover { background: var(--terra-l); box-shadow: 0 4px 24px oklch(53% 0.178 36 / 0.38); transform: translateY(-1px); }
+
+    .btn-ghost { background: transparent; color: white; border: 1.5px solid oklch(96% 0.01 87 / 0.28); }
+    .btn-ghost:hover { background: oklch(96% 0.01 87 / 0.08); border-color: oklch(96% 0.01 87 / 0.55); transform: translateY(-1px); }
+
+    .btn-olive { background: var(--olive); color: white; }
+    .btn-olive:hover { background: var(--olive-l); box-shadow: 0 4px 24px oklch(30% 0.068 143 / 0.32); transform: translateY(-1px); }
+
+    .btn-outline-olive { background: transparent; color: var(--olive); border: 1.5px solid oklch(30% 0.068 143 / 0.22); }
+    .btn-outline-olive:hover { background: oklch(30% 0.068 143 / 0.05); border-color: oklch(30% 0.068 143 / 0.40); }
+
+    .btn-wa { background: #22C55E; color: white; }
+    .btn-wa:hover { background: #16A34A; box-shadow: 0 4px 20px #22c55e40; transform: translateY(-1px); }
+
+    /* ═══════════════════════════════════════
+       HERO — NUEVA ARQUITECTURA COLONIAL
+    ═══════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fondo con gradientes superpuestos (sin foto) */
+    #hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 75% 65% at 5%  18%, oklch(28% 0.072 143 / 0.60) 0%, transparent 68%),
+        radial-gradient(ellipse 55% 50% at 92% 85%, oklch(50% 0.155 36  / 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 80% at 50% 55%, oklch(13% 0.032 150 / 0.65) 0%, transparent 100%),
+        var(--hero-bg);
+    }
+
+    /* Patrón de puntos arquitectónico */
+    #hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, oklch(96% 0.01 87 / 0.085) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: radial-gradient(ellipse 55% 65% at 15% 75%, black 0%, transparent 68%);
+      -webkit-mask-image: radial-gradient(ellipse 55% 65% at 15% 75%, black 0%, transparent 68%);
+    }
+
+    /* Fade al siguiente section */
+    #hero-bg::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 10rem;
+      background: linear-gradient(to bottom, transparent, var(--sand));
+    }
+
+    /* Grid interior de dos columnas */
+    #hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1280px; margin: 0 auto;
+      width: 100%;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 52% 48%;
+      align-items: center;
+      padding: 7.5rem 2rem 5rem;
+      gap: 2rem;
+    }
+
+    /* ── Columna izquierda: tipografía ── */
+    #hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.875rem;
+      font-size: 0.675rem; font-weight: 700; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.875rem;
+      opacity: 0; /* Animado por GSAP */
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; height: 1px;
+      background: oklch(76% 0.130 82 / 0.45);
+    }
+    .hero-eyebrow::before { width: 2.25rem; }
+    .hero-eyebrow::after  { width: 1rem; }
+
+    /* Máscara de revelado por palabra */
+    .hw-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; }
+    .hw { display: inline-block; }
+
+    #hero-h1 {
+      font-size: clamp(3rem, 5.5vw, 5.25rem);
+      color: white;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      margin-bottom: 0;
+    }
+    #hero-h1 em { color: var(--terra-l); font-style: italic; }
+
+    /* Separador delgado */
+    .hero-divider {
+      width: 3rem; height: 1px;
+      background: oklch(96% 0.01 87 / 0.18);
+      margin: 1.75rem 0;
+      opacity: 0;
+      transform-origin: left;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
+      color: oklch(96% 0.01 87 / 0.68);
+      max-width: 430px;
+      margin-bottom: 2.5rem;
+      line-height: 1.74;
+      opacity: 0;
+    }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 0.875rem;
+      margin-bottom: 3.5rem;
+      opacity: 0;
+    }
+
+    /* Estadísticas */
+    .hero-stats {
+      display: flex;
+      border-top: 1px solid oklch(96% 0.01 87 / 0.12);
+      padding-top: 2rem;
+      width: 100%;
+      max-width: 420px;
+    }
+    .hstat {
+      flex: 1;
+      opacity: 0;
+    }
+    .hstat:not(:last-child) {
+      padding-right: 1.5rem;
+      margin-right: 1.5rem;
+      border-right: 1px solid oklch(96% 0.01 87 / 0.12);
+    }
+    .hstat-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 700;
+      color: var(--terra-l); line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .hstat-label {
+      font-size: 0.7rem; color: oklch(96% 0.01 87 / 0.48);
+      margin-top: 0.3rem; line-height: 1.45;
+    }
+
+    /* ── Columna derecha: galería de arcos ── */
+    #hero-right {
+      position: relative;
+      height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    /* Base de arco: borde + overflow hidden */
+    .arch-frame {
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .arch-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+
+    /* Overlay de gradiente en arco */
+    .arch-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        oklch(16.5% 0.040 143 / 0.68) 0%,
+        oklch(16.5% 0.040 143 / 0.20) 42%,
+        transparent 100%
+      );
+      pointer-events: none; z-index: 1;
+    }
+
+    /* Anillo dorado del arco */
+    .arch-ring {
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      border: 1.5px solid oklch(76% 0.130 82 / 0.48);
+      pointer-events: none; z-index: 2;
+    }
+
+    /* Arco principal */
+    #arch-main {
+      width: 300px; height: 460px;
+      border-radius: 150px 150px 0 0;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow:
+        0 8px 32px oklch(10% 0.03 143 / 0.55),
+        0 32px 80px oklch(10% 0.03 143 / 0.35),
+        0 0 0 1px oklch(96% 0.01 87 / 0.05);
+      z-index: 2;
+      opacity: 0;
+    }
+
+    /* Arco flotante 1 — abajo izquierda */
+    #arch-float-1 {
+      width: 168px; height: 265px;
+      border-radius: 84px 84px 0 0;
+      position: absolute;
+      left: 4%;
+      bottom: 2%;
+      box-shadow:
+        0 6px 24px oklch(10% 0.03 143 / 0.45),
+        0 20px 52px oklch(10% 0.03 143 / 0.28);
+      z-index: 3;
+      opacity: 0;
+    }
+
+    /* Arco flotante 2 — arriba derecha */
+    #arch-float-2 {
+      width: 138px; height: 214px;
+      border-radius: 69px 69px 0 0;
+      position: absolute;
+      right: 2%;
+      top: 3%;
+      box-shadow:
+        0 4px 18px oklch(10% 0.03 143 / 0.38),
+        0 16px 42px oklch(10% 0.03 143 / 0.22);
+      z-index: 1;
+      opacity: 0;
+    }
+
+    /* Etiqueta en arco principal */
+    .arch-caption {
+      position: absolute; bottom: 1.125rem; left: 0; right: 0;
+      text-align: center; z-index: 3;
+      font-size: 0.675rem; font-weight: 600; letter-spacing: 0.11em;
+      text-transform: uppercase; color: oklch(96% 0.01 87 / 0.72);
+    }
+
+    /* Línea decorativa vertical izquierda del hero */
+    #hero-vline {
+      position: absolute;
+      left: 0; top: 15%; bottom: 15%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, oklch(96% 0.01 87 / 0.08) 30%, oklch(96% 0.01 87 / 0.08) 70%, transparent);
+      z-index: 1;
+      opacity: 0;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1023px) {
+      #hero-inner {
+        grid-template-columns: 1fr;
+        padding: 8rem 1.75rem 4rem;
+        text-align: center;
+        gap: 3rem;
+      }
+      #hero-left { align-items: center; }
+      .hero-eyebrow::before, .hero-eyebrow::after { display: none; }
+      #hero-h1 { font-size: clamp(2.75rem, 8.5vw, 4rem); }
+      .hero-sub { margin: 0 auto 2.5rem; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; max-width: 360px; margin: 0 auto; }
+      .hero-divider { align-self: center; }
+      #hero-right { height: 300px; width: 100%; }
+      #arch-main    { width: 200px; height: 308px; border-radius: 100px 100px 0 0; }
+      #arch-float-1 { width: 114px; height: 178px; border-radius: 57px 57px 0 0; left: 12%; }
+      #arch-float-2 { width: 92px;  height: 144px; border-radius: 46px 46px 0 0;  right: 12%; }
+    }
+    @media (max-width: 520px) {
+      #hero-right { height: 240px; }
+      #arch-main    { width: 170px; height: 260px; border-radius: 85px 85px 0 0; }
+      #arch-float-1 { width: 95px;  height: 148px; border-radius: 47px 47px 0 0; left: 5%; bottom: 0; }
+      #arch-float-2 { width: 78px;  height: 122px; border-radius: 39px 39px 0 0;  right: 5%; top: 0; }
+    }
+
+    /* ═══════════════════════════════════════
+       WHATSAPP FLOAT
+    ═══════════════════════════════════════ */
+    .wa-float {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90;
+      width: 3.25rem; height: 3.25rem; border-radius: 50%;
+      background: #22C55E;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px #22c55e45, 0 2px 6px oklch(0% 0 0 / 0.15);
+      text-decoration: none;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s;
+    }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 6px 28px #22c55e55; }
+    .wa-float:active { transform: scale(0.96); }
+
+    /* ═══════════════════════════════════════
+       MOBILE MENU
+    ═══════════════════════════════════════ */
+    #mobile-menu {
+      position: fixed; inset: 0; z-index: 99;
+      background: var(--sand);
+      display: flex; flex-direction: column;
+      padding: 5.5rem 2.5rem 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease);
+    }
+    #mobile-menu.open { transform: translateX(0); }
+    .mobile-link {
+      font-family: var(--font-display); font-size: 2.25rem; font-weight: 600;
+      color: var(--olive-d); text-decoration: none;
+      padding: 0.875rem 0; border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-link:hover { color: var(--terra); }
+
+    /* ═══════════════════════════════════════
+       LAYOUT BASE
+    ═══════════════════════════════════════ */
+    .c { max-width: 1200px; margin: 0 auto; padding: 0 1.75rem; }
+    .sec { padding: 7rem 0; }
+
+    .eyebrow {
+      font-size: 0.675rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--terra);
+      display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.875rem;
+    }
+    .eyebrow::before {
+      content: ''; display: block; width: 1.5rem; height: 1px;
+      background: var(--terra); flex-shrink: 0;
+    }
+
+    .sh {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 600; color: var(--olive-d);
+      letter-spacing: -0.028em; line-height: 1.08;
+    }
+    .sh-light { color: white; }
+    .sec-sub {
+      font-size: 0.9375rem; color: var(--muted); line-height: 1.72;
+      max-width: 420px; margin-top: 1.125rem;
+    }
+    .sec-sub-light { color: oklch(96% 0.01 87 / 0.58); }
+
+    /* ═══════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════ */
+    #servicios { background: var(--sand); }
+    .srv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    @media(max-width:768px){ .srv-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .srv-item {
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 3rem 1fr; gap: 1.25rem; align-items: start;
+      transition: border-color 0.25s;
+    }
+    .srv-item:hover { border-color: oklch(30% 0.068 143 / 0.22); }
+    .srv-num {
+      font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600;
+      color: var(--terra); letter-spacing: 0.07em; padding-top: 0.25rem;
+    }
+    .srv-name {
+      font-family: var(--font-display); font-size: 1.3125rem; font-weight: 600;
+      color: var(--olive-d); margin-bottom: 0.45rem; line-height: 1.2;
+    }
+    .srv-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.68; }
+
+    /* ═══════════════════════════════════════
+       PROPERTIES
+    ═══════════════════════════════════════ */
+    #propiedades { background: var(--sand-2); }
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+    .pc { grid-column: span 4; }
+    .pc-feat { grid-column: span 8; }
+    @media(max-width:1024px){ .pc { grid-column: span 6; } .pc-feat { grid-column: span 12; } }
+    @media(max-width:640px){ .pc { grid-column: span 12; } }
+
+    .pc-inner {
+      border-radius: 14px; overflow: hidden;
+      background: white; height: 100%;
+      box-shadow:
+        0 2px 10px oklch(30% 0.068 143 / 0.06),
+        0 8px 36px oklch(30% 0.068 143 / 0.04);
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    }
+    .pc-inner:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 6px 24px oklch(30% 0.068 143 / 0.11),
+        0 20px 56px oklch(30% 0.068 143 / 0.08);
+    }
+    .pc-img { position: relative; overflow: hidden; aspect-ratio: 16/10; }
+    .pc-feat .pc-img { aspect-ratio: 16/9; }
+    .pc-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.65s var(--ease);
+    }
+    .pc-inner:hover .pc-img img { transform: scale(1.06); }
+    .pc-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, oklch(19% 0.048 143 / 0.72) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .pc-badge {
+      position: absolute; top: 0.875rem; left: 0.875rem; z-index: 1;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.275rem 0.675rem; border-radius: 4px; line-height: 1.4;
+    }
+    .venta { background: var(--olive); color: white; }
+    .renta { background: var(--terra); color: white; }
+    .pc-price {
+      position: absolute; bottom: 0.875rem; left: 0.875rem; z-index: 1;
+      font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: white;
+    }
+    .pc-feat .pc-price { font-size: 1.625rem; }
+    .pc-body { padding: 1.25rem 1.375rem 1.5rem; }
+    .pc-title {
+      font-family: var(--font-display); font-size: 1.125rem; font-weight: 600;
+      color: var(--olive-d); line-height: 1.2; margin-bottom: 0.3rem;
+    }
+    .pc-feat .pc-title { font-size: 1.375rem; }
+    .pc-loc {
+      font-size: 0.8rem; color: var(--muted);
+      display: flex; align-items: center; gap: 0.3rem; margin-bottom: 0.75rem;
+    }
+    .pc-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.55; margin-bottom: 1rem; }
+    .pc-specs {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      padding-top: 0.875rem; border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .ps { display: flex; align-items: center; gap: 0.3rem; }
+
+    /* ═══════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════ */
+    #nosotros { background: var(--olive-d); position: relative; overflow: hidden; }
+    #nosotros::before {
+      content: ''; position: absolute; top: -12rem; right: -10rem;
+      width: 50rem; height: 50rem; border-radius: 50%;
+      background: radial-gradient(circle, oklch(42% 0.072 143 / 0.20) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #nosotros::after {
+      content: ''; position: absolute; bottom: -8rem; left: -6rem;
+      width: 30rem; height: 30rem; border-radius: 50%;
+      background: radial-gradient(circle, oklch(53% 0.178 36 / 0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start; position: relative; z-index: 1;
+    }
+    @media(max-width:768px){ .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .about-quote {
+      font-family: var(--font-display); font-style: italic; font-weight: 500;
+      font-size: clamp(1.625rem, 3vw, 2.5rem);
+      color: white; line-height: 1.28; letter-spacing: -0.015em;
+    }
+    .about-quote strong { color: var(--terra-l); font-style: normal; font-weight: 600; }
+    .about-body {
+      font-size: 0.9375rem; color: oklch(96% 0.01 87 / 0.65);
+      line-height: 1.78; margin: 1.625rem 0 2.25rem;
+    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+    .stat-card {
+      background: oklch(96% 0.01 87 / 0.055);
+      border: 1px solid oklch(96% 0.01 87 / 0.09);
+      border-radius: 10px; padding: 1.375rem 1.25rem;
+      transition: background 0.25s;
+    }
+    .stat-card:hover { background: oklch(96% 0.01 87 / 0.09); }
+    .stat-num {
+      font-family: var(--font-display); font-size: 2.375rem; font-weight: 700;
+      color: var(--terra-l); line-height: 1; letter-spacing: -0.02em;
+    }
+    .stat-label { font-size: 0.8rem; color: oklch(96% 0.01 87 / 0.55); margin-top: 0.375rem; line-height: 1.45; }
+
+    .values { display: flex; flex-direction: column; }
+    .val-item {
+      padding: 1.25rem 0;
+      border-top: 1px solid oklch(96% 0.01 87 / 0.09);
+      display: flex; gap: 1.125rem; align-items: flex-start;
+    }
+    .val-item:last-child { border-bottom: 1px solid oklch(96% 0.01 87 / 0.09); }
+    .val-icon { width: 1.875rem; height: 1.875rem; flex-shrink: 0; color: var(--terra-l); }
+    .val-name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; color: white; margin-bottom: 0.25rem; }
+    .val-desc { font-size: 0.875rem; color: oklch(96% 0.01 87 / 0.55); line-height: 1.6; }
+
+    /* ═══════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════ */
+    #testimonios { background: var(--sand); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    @media(max-width:1024px){ .testi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width:640px){ .testi-grid { grid-template-columns: 1fr; } }
+
+    .tc {
+      background: white; border-radius: 14px; padding: 2rem 1.875rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 14px oklch(30% 0.068 143 / 0.04);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .tc:hover { transform: translateY(-4px); box-shadow: 0 6px 28px oklch(30% 0.068 143 / 0.09); }
+    .tc-stars { display: flex; gap: 0.25rem; margin-bottom: 1.125rem; color: var(--terra); font-size: 0.875rem; }
+    .tc-q {
+      font-family: var(--font-display); font-style: italic;
+      font-size: 1.0625rem; line-height: 1.58; color: var(--ink); margin-bottom: 1.375rem;
+    }
+    .tc-name { font-size: 0.8125rem; font-weight: 600; color: var(--olive); }
+    .tc-loc { font-size: 0.75rem; color: var(--muted); margin-top: 0.125rem; }
+
+    /* ═══════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════ */
+    #contacto { background: var(--sand-2); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    @media(max-width:768px){ .contact-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .cinfo-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.125rem 0; border-bottom: 1px solid var(--border);
+    }
+    .ci-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: var(--terra); margin-top: 0.2rem; }
+    .ci-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+    .ci-val { font-size: 0.9375rem; color: var(--ink); font-weight: 500; line-height: 1.5; }
+    .ci-val a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .ci-val a:hover { color: var(--terra); }
+
+    .form-box {
+      background: white; border-radius: 16px; padding: 2.5rem 2.25rem;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 4px 28px oklch(30% 0.068 143 / 0.06),
+        0 1px 4px oklch(30% 0.068 143 / 0.04);
+    }
+    .fl { display: flex; flex-direction: column; gap: 0.4rem; }
+    .fl label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+    .fi {
+      width: 100%; padding: 0.8rem 1rem; border-radius: 8px;
+      border: 1.5px solid oklch(30% 0.068 143 / 0.13);
+      background: var(--sand); font-family: var(--font-body); font-size: 0.9375rem; color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+      min-height: 44px;
+    }
+    .fi:focus { border-color: var(--olive); box-shadow: 0 0 0 3px oklch(30% 0.068 143 / 0.09); }
+    .fi::placeholder { color: oklch(50% 0.028 143 / 0.40); }
+    textarea.fi { resize: vertical; min-height: 120px; }
+    select.fi { cursor: pointer; }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer { background: var(--olive-d); padding: 4.5rem 0 2.25rem; }
+    .ft-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid oklch(96% 0.01 87 / 0.09);
+    }
+    @media(max-width:1024px){ .ft-grid { grid-template-columns: 1fr 1fr; gap: 2.25rem; } }
+    @media(max-width:640px){ .ft-grid { grid-template-columns: 1fr; } }
+
+    .ft-col-title { font-size: 0.675rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(96% 0.01 87 / 0.38); margin-bottom: 1.25rem; }
+    .ft-links { list-style: none; display: flex; flex-direction: column; gap: 0.675rem; }
+    .ft-links a { font-size: 0.875rem; color: oklch(96% 0.01 87 / 0.58); text-decoration: none; transition: color 0.2s; }
+    .ft-links a:hover { color: oklch(96% 0.01 87 / 0.90); }
+    .ft-brand-name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; color: oklch(96% 0.01 87 / 0.88); margin: 0.75rem 0; }
+    .ft-brand-desc { font-size: 0.8125rem; color: oklch(96% 0.01 87 / 0.48); line-height: 1.68; }
+    .social-row { display: flex; gap: 0.625rem; margin-top: 1.375rem; }
+    .social-btn {
+      width: 2.25rem; height: 2.25rem; border-radius: 7px;
+      background: oklch(96% 0.01 87 / 0.07);
+      border: 1px solid oklch(96% 0.01 87 / 0.11);
+      display: flex; align-items: center; justify-content: center;
+      color: oklch(96% 0.01 87 / 0.58); text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .social-btn:hover { background: oklch(96% 0.01 87 / 0.14); color: oklch(96% 0.01 87 / 0.9); }
+    .ft-copy { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; }
+    .ft-copy p { font-size: 0.8rem; color: oklch(96% 0.01 87 / 0.32); }
+    .ft-copy a { color: oklch(96% 0.01 87 / 0.42); text-decoration: none; transition: color 0.2s; }
+    .ft-copy a:hover { color: oklch(96% 0.01 87 / 0.68); }
+
+    /* ═══════════════════════════════════════
+       PROPERTY DETAIL VIEW
+    ═══════════════════════════════════════ */
+
+    /* Overlay principal */
+    #prop-modal {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--sand);
+      overflow-y: auto; overflow-x: hidden;
+      display: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    #prop-modal.is-open { display: block; }
+
+    /* ── Nav sticky ── */
+    #pm-nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--olive-d);
+      padding: 0.875rem 1.75rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 2px 16px oklch(10% 0.03 143 / 0.30);
+      min-height: 58px;
+    }
+    #pm-close {
+      background: none; border: none; cursor: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-body); font-size: 0.875rem; font-weight: 500;
+      color: oklch(96% 0.01 87 / 0.78); padding: 0.35rem 0;
+      transition: color 0.2s; flex-shrink: 0; min-height: 44px;
+    }
+    #pm-close:hover { color: white; }
+    .pm-close-arrow { color: var(--terra-l); font-style: normal; }
+    #pm-nav-badge {
+      font-size: 0.675rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; padding: 0.275rem 0.75rem; border-radius: 4px;
+      flex-shrink: 0;
+    }
+    #pm-nav-badge.venta { background: var(--olive-l); color: white; }
+    #pm-nav-badge.renta { background: var(--terra);   color: white; }
+    #pm-nav-title {
+      font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+      color: white; letter-spacing: -0.01em;
+      flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #pm-nav-price {
+      font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700;
+      color: var(--terra-l); flex-shrink: 0; margin-left: auto;
+    }
+    @media (max-width: 640px) { #pm-nav-title, #pm-nav-price { display: none; } }
+
+    /* ── Hero imagen ── */
+    #pm-hero {
+      position: relative;
+      height: clamp(260px, 52vh, 560px);
+      overflow: hidden;
+      background: var(--olive-d);
+    }
+    #pm-hero-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    #pm-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        oklch(16% 0.040 143 / 0.88) 0%,
+        oklch(16% 0.040 143 / 0.30) 52%,
+        transparent 100%
+      );
+    }
+    #pm-hero-content {
+      position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+    }
+    #pm-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 600; color: white;
+      letter-spacing: -0.025em; line-height: 1.08;
+      margin-bottom: 0.25rem;
+    }
+    #pm-hero-sub {
+      font-family: var(--font-display); font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.375rem);
+      color: var(--terra-l); font-weight: 500;
+    }
+    .pm-hero-loc {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      margin-top: 0.6rem;
+      font-size: 0.8rem; color: oklch(96% 0.01 87 / 0.65);
+    }
+
+    /* ── Body ── */
+    #pm-body {
+      max-width: 1180px; margin: 0 auto;
+      padding: 2.75rem 1.75rem 7rem;
+    }
+
+    /* Specs strip */
+    #pm-specs {
+      display: flex; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; margin-bottom: 3rem; background: white;
+    }
+    .pm-spec {
+      flex: 1; padding: 1.375rem 1.5rem; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .pm-spec:last-child { border-right: none; }
+    .pm-spec-val {
+      font-family: var(--font-display); font-size: 2.125rem; font-weight: 700;
+      color: var(--olive-d); line-height: 1; letter-spacing: -0.02em;
+    }
+    .pm-spec-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted); margin-top: 0.275rem;
+    }
+    @media (max-width: 480px) {
+      .pm-spec { padding: 1rem 0.75rem; }
+      .pm-spec-val { font-size: 1.5rem; }
+    }
+
+    /* Dos columnas */
+    #pm-cols {
+      display: grid; grid-template-columns: 1fr 340px;
+      gap: 3.5rem; align-items: start;
+    }
+    @media (max-width: 900px) { #pm-cols { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    /* Columna izquierda */
+    .pm-section-title {
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+      color: var(--olive-d); letter-spacing: -0.015em;
+      margin-bottom: 0.875rem; margin-top: 2.5rem;
+    }
+    .pm-section-title:first-child { margin-top: 0; }
+    #pm-desc {
+      font-size: 0.9375rem; color: var(--muted); line-height: 1.80;
+    }
+    #pm-amenidades-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem;
+      margin-top: 0.25rem;
+    }
+    @media (max-width: 480px) { #pm-amenidades-grid { grid-template-columns: 1fr; } }
+    .pm-amenidad {
+      display: flex; align-items: flex-start; gap: 0.625rem;
+      padding: 0.8rem 1rem; border-radius: 8px;
+      background: white; border: 1px solid var(--border);
+      font-size: 0.875rem; color: var(--ink); line-height: 1.45;
+    }
+    .pm-icon { color: var(--terra); flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* CTA card derecha */
+    #pm-cta-card {
+      position: sticky; top: calc(58px + 1.5rem);
+      background: white; border-radius: 16px; padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 4px 28px oklch(30% 0.068 143 / 0.08),
+        0 1px 4px oklch(30% 0.068 143 / 0.04);
+    }
+    #pm-cta-precio {
+      font-family: var(--font-display); font-size: 2.25rem; font-weight: 700;
+      color: var(--olive-d); letter-spacing: -0.03em; line-height: 1;
+    }
+    #pm-cta-moneda {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 1.75rem;
+      margin-top: 0.2rem;
+    }
+    .pm-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      width: 100%; padding: 0.9rem 1rem; border-radius: 8px;
+      font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600;
+      text-decoration: none; cursor: none; border: none;
+      transition: transform 0.18s var(--ease), background 0.2s, box-shadow 0.2s;
+      min-height: 48px; margin-bottom: 0.75rem; letter-spacing: 0.01em;
+    }
+    .pm-btn:active { transform: scale(0.97) !important; }
+    .pm-btn-wa  { background: #22C55E; color: white; }
+    .pm-btn-wa:hover  { background: #16A34A; box-shadow: 0 4px 20px #22c55e45; transform: translateY(-1px); }
+    .pm-btn-tel { background: transparent; color: var(--olive); border: 1.5px solid oklch(30% 0.068 143 / 0.22); }
+    .pm-btn-tel:hover { background: oklch(30% 0.068 143 / 0.05); border-color: oklch(30% 0.068 143 / 0.40); }
+    .pm-divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+    .pm-cta-info {
+      font-size: 0.8rem; color: var(--muted); line-height: 1.68; text-align: center;
+    }
+    .pm-cta-info strong { color: var(--olive-d); display: block; margin-bottom: 0.15rem; }
+
+    /* CTA sticky móvil */
+    #pm-mobile-cta {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 210;
+      padding: 0.875rem 1.25rem calc(0.875rem + env(safe-area-inset-bottom));
+      background: white;
+      box-shadow: 0 -1px 0 var(--border), 0 -4px 20px oklch(30% 0.068 143 / 0.08);
+    }
+    #pm-mobile-cta .pm-btn { margin-bottom: 0; font-size: 1rem; }
+    @media (max-width: 900px) { #pm-mobile-cta { display: block; } }
+
+    /* Las tarjetas de propiedad son clickeables */
+    .pc-inner[data-prop] { cursor: none; }
+
+    /* ═══════════════════════════════════════
+       FOCUS & ACCESSIBILITY
+    ═══════════════════════════════════════ */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--olive); outline-offset: 3px; border-radius: 3px;
+    }
+
+    /* ═══════════════════════════════════════
+       REDUCED MOTION
+    ═══════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto !important; }
+      .hero-eyebrow, .hero-sub, .hero-actions,
+      .hero-divider, .hstat, #arch-main, #arch-float-1, #arch-float-2, #hero-vline {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      #hero-h1 { visibility: visible !important; }
+      #hero-h1 .hw { transform: none !important; opacity: 1 !important; }
+    }
+
+    /* Estado inicial GSAP */
+    .will-animate { opacity: 0; }
+  </style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Ir al contenido principal</a>
+
+<!-- Cursor -->
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<!-- WA Float -->
+<a href="https://wa.me/524432158890?text=Hola%2C%20me%20interesa%20una%20asesor%C3%ADa%20inmobiliaria"
+   target="_blank" rel="noopener noreferrer"
+   class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- Menú móvil -->
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+  <button id="close-menu" aria-label="Cerrar menú"
+    style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:none;padding:0.5rem;color:var(--olive-d)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <a href="#inicio"      class="mobile-link" onclick="closeMM()">Inicio</a>
+  <a href="#servicios"   class="mobile-link" onclick="closeMM()">Servicios</a>
+  <a href="#propiedades" class="mobile-link" onclick="closeMM()">Propiedades</a>
+  <a href="#nosotros"    class="mobile-link" onclick="closeMM()">Nosotros</a>
+  <a href="#contacto"    class="mobile-link" onclick="closeMM()">Contacto</a>
+  <a href="https://wa.me/524432158890" target="_blank" rel="noopener noreferrer"
+     class="btn btn-terra" style="margin-top:2.5rem;justify-content:center">
+    443 215 8890
+  </a>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar" aria-label="Navegación principal">
+  <div class="c" style="display:flex;align-items:center;justify-content:space-between">
+    <a href="#inicio" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none" aria-label="Piedra y Tierra — Inicio">
+      <img id="nav-logo" src="/componentesdemarca/logo%20piedra%20y%20tierra.png" alt="" aria-hidden="true"
+           width="44" height="44"
+           style="width:44px;height:44px;object-fit:contain;filter:brightness(0) invert(1);transition:filter 0.45s" />
+      <span id="nav-name"
+            style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:white;letter-spacing:-0.01em;transition:color 0.45s">
+        Piedra y Tierra
+      </span>
+    </a>
+
+    <ul id="nav-links" style="display:flex;align-items:center;gap:2.25rem;list-style:none" class="hidden lg:flex">
+      <li><a href="#inicio"      class="nav-link">Inicio</a></li>
+      <li><a href="#servicios"   class="nav-link">Servicios</a></li>
+      <li><a href="#propiedades" class="nav-link">Propiedades</a></li>
+      <li><a href="#nosotros"    class="nav-link">Nosotros</a></li>
+      <li><a href="#contacto"    class="nav-link">Contacto</a></li>
+    </ul>
+
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <a href="https://wa.me/524432158890" target="_blank" rel="noopener noreferrer"
+         class="btn btn-terra hidden lg:inline-flex">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+        Contáctanos
+      </a>
+      <button id="hamburger" aria-label="Abrir menú" aria-expanded="false"
+        style="background:none;border:none;cursor:none;padding:0.5rem;color:white;transition:color 0.45s">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main id="main-content">
+
+<!-- ── HERO ── -->
+<section id="inicio" aria-label="Inicio">
+  <div id="hero">
+
+    <!-- Fondo CSS (sin foto) -->
+    <div id="hero-bg" aria-hidden="true"></div>
+
+    <!-- Línea vertical decorativa -->
+    <div id="hero-vline" aria-hidden="true"></div>
+
+    <!-- Grid interior -->
+    <div id="hero-inner">
+
+      <!-- Columna izquierda: texto -->
+      <div id="hero-left">
+        <div class="hero-eyebrow" aria-hidden="true">Morelia · Michoacán</div>
+
+        <h1 id="hero-h1" style="visibility:hidden">
+          <span class="hw-wrap"><span class="hw">Tu&nbsp;hogar</span></span>
+          <br>
+          <span class="hw-wrap"><span class="hw">en&nbsp;Michoacán,</span></span>
+          <br>
+          <em><span class="hw-wrap"><span class="hw">hecho&nbsp;realidad.</span></span></em>
+        </h1>
+
+        <div class="hero-divider" aria-hidden="true"></div>
+
+        <p class="hero-sub">
+          Más de 10 años encontrando el lugar correcto para cada familia en Morelia.
+          Compra, venta y renta con acompañamiento legal completo.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#propiedades" class="btn btn-terra">
+            Ver propiedades
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#contacto" class="btn btn-ghost">Agendar asesoría</a>
+        </div>
+
+        <div class="hero-stats" aria-label="Datos de la empresa">
+          <div class="hstat">
+            <div class="hstat-num" data-count="10" data-suffix="+">10+</div>
+            <div class="hstat-label">Años de<br>experiencia</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num" data-count="500" data-suffix="+">500+</div>
+            <div class="hstat-label">Familias<br>asesoradas</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num" data-count="100" data-suffix="%">100%</div>
+            <div class="hstat-label">Acompañamiento<br>legal</div>
+          </div>
+        </div>
+      </div><!-- /hero-left -->
+
+      <!-- Columna derecha: galería de arcos coloniales -->
+      <div id="hero-right" aria-hidden="true">
+
+        <!-- Arco flotante 2 — arriba derecha (detrás del principal) -->
+        <div id="arch-float-2" class="arch-frame">
+          <img src="/componentesdemarca/propiedades/casa-lomas.jpeg" alt="" loading="eager" />
+          <div class="arch-overlay"></div>
+          <div class="arch-ring"></div>
+        </div>
+
+        <!-- Arco principal — centro -->
+        <div id="arch-main" class="arch-frame">
+          <img src="/componentesdemarca/propiedades/casa-centro.jpeg" alt="" loading="eager" />
+          <div class="arch-overlay"></div>
+          <div class="arch-ring"></div>
+          <div class="arch-caption">Centro Histórico · Morelia</div>
+        </div>
+
+        <!-- Arco flotante 1 — abajo izquierda (encima del principal) -->
+        <div id="arch-float-1" class="arch-frame">
+          <img src="/componentesdemarca/propiedades/depa-ejecutivo.jpeg" alt="" loading="eager" />
+          <div class="arch-overlay"></div>
+          <div class="arch-ring"></div>
+        </div>
+
+      </div><!-- /hero-right -->
+
+    </div><!-- /hero-inner -->
+  </div>
+</section>
+
+<!-- ── SERVICIOS ── -->
+<section id="servicios" class="sec">
+  <div class="c">
+    <div class="srv-grid">
+      <div>
+        <div class="eyebrow will-animate">Nuestros servicios</div>
+        <h2 class="sh will-animate">Lo que hacemos<br>por ti</h2>
+        <p class="sec-sub will-animate">
+          Desde la primera búsqueda hasta la entrega de llaves, con asesoría profesional
+          y conocimiento profundo del mercado michoacano.
+        </p>
+        <a href="#contacto" class="btn btn-olive will-animate" style="margin-top:2.25rem">
+          Hablar con un asesor
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+      <div>
+        <div class="srv-item will-animate">
+          <span class="srv-num">01</span>
+          <div>
+            <div class="srv-name">Venta de propiedades</div>
+            <div class="srv-desc">Asesoramos la compra y venta de casas y departamentos en todas las colonias de Morelia con acompañamiento legal completo.</div>
+          </div>
+        </div>
+        <div class="srv-item will-animate">
+          <span class="srv-num">02</span>
+          <div>
+            <div class="srv-name">Renta residencial</div>
+            <div class="srv-desc">Gestionamos rentas para familias y ejecutivos que buscan calidad, seguridad y buena ubicación en la zona metropolitana.</div>
+          </div>
+        </div>
+        <div class="srv-item will-animate">
+          <span class="srv-num">03</span>
+          <div>
+            <div class="srv-name">Locales y oficinas</div>
+            <div class="srv-desc">Especialistas en encontrar el espacio ideal para tu negocio: locales en zonas de alto tráfico y oficinas en corporativos de Morelia.</div>
+          </div>
+        </div>
+        <div class="srv-item will-animate">
+          <span class="srv-num">04</span>
+          <div>
+            <div class="srv-name">Asesoría legal y notarial</div>
+            <div class="srv-desc">Coordinamos escrituras, contratos y trámites ante notario. Cada operación, respaldada jurídicamente de principio a fin.</div>
+          </div>
+        </div>
+        <div class="srv-item will-animate">
+          <span class="srv-num">05</span>
+          <div>
+            <div class="srv-name">Avalúos e inversión</div>
+            <div class="srv-desc">Realizamos avalúos con peritos certificados e identificamos las mejores oportunidades de inversión patrimonial en Morelia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROPIEDADES ── -->
+<section id="propiedades" class="sec">
+  <div class="c">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem">
+      <div>
+        <div class="eyebrow will-animate">Propiedades destacadas</div>
+        <h2 class="sh will-animate">Encuentra tu<br>próximo hogar</h2>
+      </div>
+      <a href="https://wa.me/524432158890?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20todas%20las%20propiedades%20disponibles"
+         target="_blank" rel="noopener noreferrer"
+         class="btn btn-outline-olive will-animate">
+        Ver todas
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="prop-grid">
+      <!-- Destacada -->
+      <div class="pc-feat will-animate">
+        <div class="pc-inner" data-prop="casa-centro">
+          <div class="pc-img">
+            <img src="/componentesdemarca/propiedades/casa-centro.jpeg" alt="Casa Colonial en el Centro Histórico de Morelia" loading="lazy" />
+            <span class="pc-badge venta">Venta</span>
+            <div class="pc-price">$4,200,000 MXN</div>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Casa Colonial — Centro Histórico</h3>
+            <div class="pc-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Centro Histórico, Morelia
+            </div>
+            <p class="pc-desc">Fachada de cantera rosa, techos altos con vigas de madera, patio interior con fuente. Restaurada conservando su esencia original. A dos cuadras de la Catedral.</p>
+            <div class="pc-specs">
+              <span class="ps">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                3 recámaras
+              </span>
+              <span class="ps">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+                2 baños
+              </span>
+              <span class="ps">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+                180 m²
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="pc will-animate">
+        <div class="pc-inner" data-prop="departamento-ireta">
+          <div class="pc-img">
+            <img src="/componentesdemarca/propiedades/departamente.jpeg" alt="Departamento moderno en Félix Ireta" loading="lazy" />
+            <span class="pc-badge venta">Venta</span>
+            <div class="pc-price">$1,850,000 MXN</div>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Depto. Moderno — Félix Ireta</h3>
+            <div class="pc-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Félix Ireta, Morelia
+            </div>
+            <p class="pc-desc">Diseño contemporáneo, cocina integral, ventanas amplias con vista a la ciudad. Estacionamiento incluido.</p>
+            <div class="pc-specs">
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>2 rec.</span>
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>75 m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="pc will-animate">
+        <div class="pc-inner" data-prop="casa-lomas">
+          <div class="pc-img">
+            <img src="/componentesdemarca/propiedades/casa-lomas.jpeg" alt="Casa familiar en Lomas de Morelia" loading="lazy" />
+            <span class="pc-badge renta">Renta</span>
+            <div class="pc-price">$12,000/mes</div>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Casa Familiar — Lomas</h3>
+            <div class="pc-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Lomas de Morelia
+            </div>
+            <p class="pc-desc">Fraccionamiento privado con vigilancia 24/7, jardín y dos lugares de estacionamiento techado.</p>
+            <div class="pc-specs">
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>4 rec.</span>
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>220 m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 4 -->
+      <div class="pc will-animate">
+        <div class="pc-inner" data-prop="casa-americas">
+          <div class="pc-img">
+            <img src="/componentesdemarca/propiedades/casa-lasamericas.jpeg" alt="Casa en privada Las Américas" loading="lazy" />
+            <span class="pc-badge venta">Venta</span>
+            <div class="pc-price">$2,900,000 MXN</div>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Casa — Privada Las Américas</h3>
+            <div class="pc-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Las Américas, Morelia
+            </div>
+            <p class="pc-desc">Acceso controlado, walk-in closet, cocina integral con isla. Zona residencial tranquila con parque.</p>
+            <div class="pc-specs">
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>3 rec.</span>
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>145 m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 5 -->
+      <div class="pc will-animate">
+        <div class="pc-inner" data-prop="depa-ejecutivo">
+          <div class="pc-img">
+            <img src="/componentesdemarca/propiedades/depa-ejecutivo.jpeg" alt="Departamento ejecutivo en Vista Bella" loading="lazy" />
+            <span class="pc-badge renta">Renta</span>
+            <div class="pc-price">$8,500/mes</div>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Depto. Ejecutivo — Vista Bella</h3>
+            <div class="pc-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Vista Bella, Morelia
+            </div>
+            <p class="pc-desc">Amueblado. Zona corporativa. Internet, gimnasio y seguridad 24 horas. Ideal para profesionistas.</p>
+            <div class="pc-specs">
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>1 rec.</span>
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>55 m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 6 -->
+      <div class="pc will-animate">
+        <div class="pc-inner" data-prop="local-centro">
+          <div class="pc-img">
+            <img src="/componentesdemarca/propiedades/local-renta.jpeg" alt="Local comercial en el Centro de Morelia" loading="lazy" />
+            <span class="pc-badge venta">Venta</span>
+            <div class="pc-price">$3,500,000 MXN</div>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Local Comercial — Centro</h3>
+            <div class="pc-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Centro, Morelia
+            </div>
+            <p class="pc-desc">Alta afluencia, planta abierta, ventanal de exhibición. 4 m de altura. Entrega inmediata con escrituras en orden.</p>
+            <div class="pc-specs">
+              <span class="ps"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>90 m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NOSOTROS ── -->
+<section id="nosotros" class="sec">
+  <div class="c">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow will-animate" style="color:var(--terra-l)">Sobre nosotros</div>
+        <blockquote class="about-quote will-animate">
+          "Conocemos Morelia colonia por colonia, precio por precio,
+          <strong>oportunidad por oportunidad.</strong>"
+        </blockquote>
+        <p class="about-body will-animate">
+          Somos un equipo de asesores certificados con más de 10 años en el mercado michoacano.
+          Acompañamos a cada cliente desde la primera visita hasta la entrega de llaves,
+          con asesoría jurídica incluida en cada operación, sin costos ocultos ni sorpresas.
+        </p>
+        <a href="#contacto" class="btn btn-terra will-animate">
+          Conoce al equipo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+      <div>
+        <div class="stats-grid will-animate">
+          <div class="stat-card">
+            <div class="stat-num" data-count="10" data-suffix="+">10+</div>
+            <div class="stat-label">Años en el mercado michoacano</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="500" data-suffix="+">500+</div>
+            <div class="stat-label">Familias y empresas asesoradas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="6">6</div>
+            <div class="stat-label">Tipos de servicio inmobiliario</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="100" data-suffix="%">100%</div>
+            <div class="stat-label">Acompañamiento legal incluido</div>
+          </div>
+        </div>
+        <div class="values will-animate">
+          <div class="val-item">
+            <svg class="val-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+              <div class="val-name">Confianza</div>
+              <div class="val-desc">Transparencia total en precios, condiciones y procesos. Sin letra chica.</div>
+            </div>
+          </div>
+          <div class="val-item">
+            <svg class="val-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+            </svg>
+            <div>
+              <div class="val-name">Cercanía</div>
+              <div class="val-desc">Te atendemos de persona a persona, sin scripts ni procesos fríos.</div>
+            </div>
+          </div>
+          <div class="val-item">
+            <svg class="val-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/>
+            </svg>
+            <div>
+              <div class="val-name">Experiencia</div>
+              <div class="val-desc">Una década en Morelia nos da perspectiva para encontrar siempre la mejor opción.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIOS ── -->
+<section id="testimonios" class="sec">
+  <div class="c">
+    <div style="text-align:center;max-width:480px;margin:0 auto">
+      <div class="eyebrow will-animate" style="justify-content:center">Testimonios</div>
+      <h2 class="sh will-animate" style="text-align:center">Lo que dicen<br>nuestros clientes</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="tc will-animate">
+        <div class="tc-stars" aria-label="5 estrellas">★★★★★</div>
+        <p class="tc-q">"Nos ayudaron a encontrar nuestra casa en el Centro en menos de un mes. El proceso legal fue transparente, sin sorpresas de ningún tipo."</p>
+        <div class="tc-name">Sofía y Marco Ramírez</div>
+        <div class="tc-loc">Centro Histórico, Morelia</div>
+      </div>
+      <div class="tc will-animate">
+        <div class="tc-stars" aria-label="5 estrellas">★★★★★</div>
+        <p class="tc-q">"Buscaba un local para mi negocio y en dos semanas ya tenía opciones en las mejores calles del centro. Muy profesional y cercano en todo momento."</p>
+        <div class="tc-name">Ing. Carlos Mendoza</div>
+        <div class="tc-loc">Empresario, Morelia</div>
+      </div>
+      <div class="tc will-animate">
+        <div class="tc-stars" aria-label="5 estrellas">★★★★★</div>
+        <p class="tc-q">"Vendieron mi propiedad en Lomas al precio justo y en tiempo récord. Me explicaron cada paso sin tecnicismos. Un equipo de verdad comprometido."</p>
+        <div class="tc-name">Lucía Fernández Torres</div>
+        <div class="tc-loc">Lomas de Morelia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ── -->
+<section id="contacto" class="sec">
+  <div class="c">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow will-animate">Contáctanos</div>
+        <h2 class="sh will-animate">Tu siguiente paso<br>empieza aquí</h2>
+        <p class="sec-sub will-animate">
+          No importa si tienes una propiedad en mente o apenas estás explorando.
+          Te orientamos sin compromiso.
+        </p>
+        <div style="margin-top:2.25rem">
+          <div class="cinfo-item will-animate">
+            <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+            <div>
+              <div class="ci-label">Teléfono / WhatsApp</div>
+              <div class="ci-val"><a href="tel:+524432158890">443 215 8890</a></div>
+            </div>
+          </div>
+          <div class="cinfo-item will-animate">
+            <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <div>
+              <div class="ci-label">Correo electrónico</div>
+              <div class="ci-val"><a href="mailto:contacto@piedratierra.mx">contacto@piedratierra.mx</a></div>
+            </div>
+          </div>
+          <div class="cinfo-item will-animate">
+            <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <div>
+              <div class="ci-label">Dirección</div>
+              <div class="ci-val">Av. Madero Poniente 712<br>Centro Histórico, Morelia, Mich.</div>
+            </div>
+          </div>
+          <div class="cinfo-item will-animate">
+            <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <div>
+              <div class="ci-label">Horario de atención</div>
+              <div class="ci-val">Lun–Vie 9:00–19:00 · Sáb 10:00–15:00</div>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/524432158890?text=Hola%2C%20me%20interesa%20una%20asesor%C3%ADa%20inmobiliaria"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn-wa will-animate" style="margin-top:2rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Escribir por WhatsApp
+        </a>
+      </div>
+
+      <!-- Formulario -->
+      <div class="will-animate">
+        <div class="form-box">
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--olive-d);margin-bottom:0.3rem">
+            Envíanos un mensaje
+          </h3>
+          <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.875rem;line-height:1.6">
+            Te respondemos en menos de 24 horas hábiles.
+          </p>
+          <form action="https://formspree.io/f/xpwznbzr" method="POST"
+                style="display:flex;flex-direction:column;gap:1.125rem">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="fl">
+                <label for="nombre">Nombre <span aria-hidden="true" style="color:var(--terra)">*</span></label>
+                <input class="fi" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="given-name" />
+              </div>
+              <div class="fl">
+                <label for="tel">Teléfono</label>
+                <input class="fi" type="tel" id="tel" name="telefono" placeholder="443 000 0000" autocomplete="tel" />
+              </div>
+            </div>
+            <div class="fl">
+              <label for="email">Correo <span aria-hidden="true" style="color:var(--terra)">*</span></label>
+              <input class="fi" type="email" id="email" name="email" placeholder="tu@correo.com" required autocomplete="email" />
+            </div>
+            <div class="fl">
+              <label for="interes">¿Qué te interesa?</label>
+              <select class="fi" id="interes" name="interes">
+                <option value="">Selecciona una opción</option>
+                <option>Comprar una propiedad</option>
+                <option>Vender mi propiedad</option>
+                <option>Rentar una propiedad</option>
+                <option>Local o espacio comercial</option>
+                <option>Avalúo de propiedad</option>
+                <option>Asesoría general</option>
+              </select>
+            </div>
+            <div class="fl">
+              <label for="msg">Mensaje</label>
+              <textarea class="fi" id="msg" name="mensaje" placeholder="Cuéntanos qué buscas..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-olive" style="justify-content:center;padding:0.9rem">
+              Enviar mensaje
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROPERTY DETAIL MODAL
+     ══════════════════════════════════════════════════════════ -->
+<div id="prop-modal" role="dialog" aria-modal="true" aria-label="Detalle de propiedad">
+
+  <!-- Sticky top nav -->
+  <nav id="pm-nav">
+    <button id="pm-close" aria-label="Volver al catálogo" onclick="closeProp()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Volver
+    </button>
+    <span id="pm-nav-badge"></span>
+    <span id="pm-nav-title"></span>
+    <span id="pm-nav-price"></span>
+  </nav>
+
+  <!-- Hero image -->
+  <div id="pm-hero">
+    <img id="pm-hero-img" src="" alt="" />
+    <div id="pm-hero-overlay"></div>
+    <div id="pm-hero-content">
+      <h2 id="pm-hero-title"></h2>
+      <div class="pm-hero-loc">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="pm-colonia-txt"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div id="pm-body">
+
+    <!-- Specs strip -->
+    <div id="pm-specs">
+      <div class="pm-spec" id="pm-spec-rec">
+        <div class="pm-spec-val" id="pm-rec-val"></div>
+        <div class="pm-spec-label">Recámaras</div>
+      </div>
+      <div class="pm-spec">
+        <div class="pm-spec-val" id="pm-ban-val"></div>
+        <div class="pm-spec-label">Baños</div>
+      </div>
+      <div class="pm-spec">
+        <div class="pm-spec-val" id="pm-m2-val"></div>
+        <div class="pm-spec-label">Superficie</div>
+      </div>
+      <div class="pm-spec">
+        <div class="pm-spec-val" id="pm-price-val" style="font-size:clamp(1rem,2.5vw,1.5rem)"></div>
+        <div class="pm-spec-label" id="pm-moneda-label"></div>
+      </div>
+    </div>
+
+    <div id="pm-cols">
+      <!-- Left: description + amenities -->
+      <div>
+        <h3 class="pm-section-title">Descripción</h3>
+        <p id="pm-desc"></p>
+
+        <h3 class="pm-section-title">Amenidades</h3>
+        <div id="pm-amenidades-grid"></div>
+      </div>
+
+      <!-- Right: sticky CTA card -->
+      <div>
+        <div id="pm-cta-card">
+          <div id="pm-cta-precio"></div>
+          <div id="pm-cta-moneda"></div>
+
+          <a id="pm-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="pm-btn pm-btn-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Agendar visita por WhatsApp
+          </a>
+
+          <a id="pm-tel-btn" href="tel:+524432158890" class="pm-btn pm-btn-tel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 13.07a19.79 19.79 0 01-3.07-8.67A2 2 0 011.92 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            443 215 8890
+          </a>
+
+          <hr class="pm-divider">
+          <p class="pm-cta-info">
+            <strong>Atención personalizada</strong>
+            Lun–Vie 9:00–19:00 h · Sáb 10:00–15:00 h<br>Sin costo ni compromiso
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pm-body -->
+
+  <!-- Mobile sticky CTA bar -->
+  <div id="pm-mobile-cta">
+    <a id="pm-wa-mob" href="#" target="_blank" rel="noopener noreferrer" class="pm-btn pm-btn-wa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Agendar visita
+    </a>
+  </div>
+
+</div><!-- /prop-modal -->
+
+</main><!-- /main -->
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="c">
+    <div class="ft-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <img src="/componentesdemarca/logo%20piedra%20y%20tierra.png" alt="Piedra y Tierra" width="40" height="40"
+               style="width:40px;height:40px;object-fit:contain;filter:brightness(0) invert(1) opacity(0.85)" />
+          <div class="ft-brand-name">Piedra y Tierra</div>
+        </div>
+        <p class="ft-brand-desc">Tu hogar en Michoacán, hecho realidad. Más de 10 años de experiencia en el mercado inmobiliario de Morelia.</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/piedratierra.mx" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram de Piedra y Tierra">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/PiedrayTierraInmobiliariaMorelia" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook de Piedra y Tierra">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-col-title">Navegación</div>
+        <ul class="ft-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#propiedades">Propiedades</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-title">Servicios</div>
+        <ul class="ft-links">
+          <li><a href="#servicios">Venta de propiedades</a></li>
+          <li><a href="#servicios">Renta residencial</a></li>
+          <li><a href="#servicios">Locales comerciales</a></li>
+          <li><a href="#servicios">Asesoría legal</a></li>
+          <li><a href="#servicios">Avalúos</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-title">Contacto</div>
+        <ul class="ft-links" style="gap:0.75rem">
+          <li><a href="tel:+524432158890">443 215 8890</a></li>
+          <li><a href="mailto:contacto@piedratierra.mx">contacto@piedratierra.mx</a></li>
+          <li style="color:oklch(96% 0.01 87 / 0.45);font-size:0.875rem;line-height:1.6">
+            Av. Madero Poniente 712<br>Centro Histórico, Morelia
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-copy">
+      <p>&copy; 2025 Piedra y Tierra Inmobiliaria. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CDN: Lenis + GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+  /* Verificar preferencia de movimiento reducido */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 1. Lenis smooth scroll ── */
+  const lenis = new Lenis({
+    lerp:           0.10,   /* default Lenis — más responsivo que 0.085 */
+    smoothWheel:    true,
+    wheelMultiplier: 0.90,  /* control más fino en trackpad/rueda */
+    touchMultiplier: 1.20,  /* táctil más natural */
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── 2. Custom cursor ── */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+  window.addEventListener('mousemove', (e) => {
+    gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0, overwrite: true });
+    gsap.to(ring,   { x: e.clientX, y: e.clientY, duration: 0.18, ease: 'power2.out', overwrite: true });
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => gsap.to(ring, { scale: 1.75, duration: 0.22 }));
+    el.addEventListener('mouseleave', () => gsap.to(ring, { scale: 1,    duration: 0.22 }));
+  });
+
+  /* ── 3. Navbar scroll ── */
+  const navbar  = document.getElementById('navbar');
+  const navLogo = document.getElementById('nav-logo');
+  const navName = document.getElementById('nav-name');
+  const ham     = document.getElementById('hamburger');
+  ScrollTrigger.create({
+    start: 'top -60',
+    onEnter: () => {
+      navbar.classList.add('solid');
+      navLogo.style.filter = 'none';
+      navName.style.color  = 'var(--olive-d)';
+      ham.style.color      = 'var(--olive-d)';
+    },
+    onLeaveBack: () => {
+      navbar.classList.remove('solid');
+      navLogo.style.filter = 'brightness(0) invert(1)';
+      navName.style.color  = 'white';
+      ham.style.color      = 'white';
+    }
+  });
+
+  /* ── 4. Mobile menu ── */
+  const mm = document.getElementById('mobile-menu');
+  ham.addEventListener('click', () => {
+    mm.classList.add('open');
+    ham.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('close-menu').addEventListener('click', closeMM);
+  function closeMM() {
+    mm.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  /* ── 5. Hero entrance (coreografía) ── */
+  if (!prefersReduced) {
+
+    /* H1 — revelar palabras desde máscara */
+    document.getElementById('hero-h1').style.visibility = 'visible';
+    const hws = gsap.utils.toArray('#hero-h1 .hw');
+    gsap.fromTo(hws,
+      { yPercent: 112, opacity: 0 },
+      {
+        yPercent: 0, opacity: 1,
+        duration: 0.80,
+        ease: 'power4.out',
+        stagger: 0.045,
+        delay: 0.40
+      }
+    );
+
+    /* Eyebrow */
+    gsap.fromTo('.hero-eyebrow',
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', delay: 0.20 }
+    );
+
+    /* Línea divisoria (scale-x desde izquierda) */
+    gsap.fromTo('.hero-divider',
+      { opacity: 0, scaleX: 0 },
+      { opacity: 1, scaleX: 1, duration: 0.5, ease: 'power3.out', delay: 1.00 }
+    );
+
+    /* Subtítulo */
+    gsap.fromTo('.hero-sub',
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', delay: 1.05 }
+    );
+
+    /* CTAs */
+    gsap.fromTo('.hero-actions',
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.60, ease: 'power3.out', delay: 1.25 }
+    );
+
+    /* Estadísticas con stagger */
+    gsap.fromTo('.hstat',
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.08, delay: 1.45 }
+    );
+
+    /* Línea vertical decorativa */
+    gsap.set('#hero-vline', { transformOrigin: 'top center' });
+    gsap.fromTo('#hero-vline',
+      { opacity: 0, scaleY: 0 },
+      { opacity: 1, scaleY: 1, duration: 1.2, ease: 'power2.out', delay: 0.5 }
+    );
+
+    /* ── Arcos — entrada escalonada ── */
+
+    /* Arco flotante 2 (arriba-derecha, detrás) — primero */
+    gsap.fromTo('#arch-float-2',
+      { opacity: 0, x: 28, y: -18 },
+      { opacity: 1, x: 0, y: 0, duration: 0.85, ease: 'power3.out', delay: 0.52 }
+    );
+
+    /* Arco principal — central, escala suave */
+    gsap.fromTo('#arch-main',
+      { opacity: 0, scale: 0.88, y: 30 },
+      { opacity: 1, scale: 1, y: 0, duration: 1.05, ease: 'power4.out', delay: 0.62 }
+    );
+
+    /* Arco flotante 1 (abajo-izquierda, encima) — último */
+    gsap.fromTo('#arch-float-1',
+      { opacity: 0, x: -28, y: 22 },
+      { opacity: 1, x: 0, y: 0, duration: 0.90, ease: 'power3.out', delay: 0.82 }
+    );
+
+    /* ── Parallax del hero-right al hacer scroll ── */
+    gsap.to('#hero-right', {
+      yPercent: -14,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#inicio',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 2.0   /* más suave = menos brusco en scroll rápido */
+      }
+    });
+
+  } else {
+    /* Sin animación: mostrar todo de inmediato */
+    document.getElementById('hero-h1').style.visibility = 'visible';
+    gsap.set(['.hero-eyebrow', '.hero-sub', '.hero-actions', '.hero-divider',
+              '.hstat', '#arch-main', '#arch-float-1', '#arch-float-2', '#hero-vline'],
+      { opacity: 1 });
+  }
+
+  /* ── 6. Count-up para estadísticas ── */
+  function countUp(els) {
+    els.forEach(el => {
+      const target = parseInt(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const obj = { n: 0 };
+      gsap.to(obj, {
+        n: target, duration: 2.2, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        onUpdate() { el.textContent = Math.round(obj.n) + suffix; }
+      });
+    });
+  }
+  countUp(document.querySelectorAll('[data-count]'));
+
+  /* ── 7. Scroll reveals (batch) ── */
+  document.querySelectorAll('.will-animate').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(26px)';
+  });
+
+  ScrollTrigger.batch('.will-animate', {
+    start: 'top 88%',
+    once: true,
+    onEnter: (batch) => {
+      gsap.to(batch, {
+        opacity: 1,
+        y: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        stagger: 0.065
+      });
+    }
+  });
+
+  /* ── 8. Envío de formulario ── */
+  const form = document.querySelector('form[action*="formspree"]');
+  if (form) {
+    const submitBtn = form.querySelector('[type="submit"]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = 'Enviando…';
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          submitBtn.innerHTML = '¡Mensaje enviado! Te contactamos pronto.';
+          submitBtn.style.background = 'var(--olive-l)';
+          form.reset();
+        } else {
+          throw new Error();
+        }
+      } catch {
+        submitBtn.innerHTML = 'Error al enviar. Intenta de nuevo.';
+        submitBtn.disabled = false;
+        setTimeout(() => { submitBtn.innerHTML = originalText; submitBtn.disabled = false; }, 3500);
+      }
+    });
+  }
+
+  // ══ PROPERTY DETAIL MODAL ══════════════════════════════════
+
+  const PROPIEDADES = {
+    'casa-centro': {
+      titulo: 'Casa Colonial — Centro Histórico',
+      tipo: 'Venta', precio: '$4,200,000', moneda: 'MXN',
+      colonia: 'Centro Histórico, Morelia',
+      img: '/componentesdemarca/propiedades/casa-centro.jpeg',
+      recamaras: 3, banos: 2, m2: 180,
+      descripcion: 'Hermosa casa con arquitectura colonial michoacana en pleno Centro Histórico. Fachada de cantera rosa, techos altos con vigas de madera, patio interior con fuente. Completamente restaurada conservando su esencia original. A dos cuadras de la Catedral de Morelia.',
+      amenidades: ['Patio interior con fuente', 'Fachada de cantera rosa', 'Techos con vigas de madera', 'Totalmente restaurada', 'A 2 cuadras de la Catedral', 'Escrituras en orden', 'Estacionamiento', 'Área de servicio'],
+      wa: 'Hola, me interesa la Casa Colonial en Centro Histórico a $4,200,000 MXN. ¿Podría agendar una visita?'
+    },
+    'departamento-ireta': {
+      titulo: 'Departamento Moderno — Félix Ireta',
+      tipo: 'Venta', precio: '$1,850,000', moneda: 'MXN',
+      colonia: 'Félix Ireta, Morelia',
+      img: '/componentesdemarca/propiedades/departamente.jpeg',
+      recamaras: 2, banos: 1, m2: 75,
+      descripcion: 'Departamento de diseño contemporáneo en edificio nuevo con amenidades. Acabados de primera, cocina integral, ventanas amplias con vista a la ciudad. Estacionamiento incluido y área de lavandería. Ideal para parejas o inversión en renta.',
+      amenidades: ['Cocina integral', 'Estacionamiento incluido', 'Área de lavandería', 'Ventanas amplias', 'Edificio con amenidades', 'Acabados de primera', 'Vista a la ciudad', 'Entrega inmediata'],
+      wa: 'Hola, me interesa el Departamento Moderno en Félix Ireta a $1,850,000 MXN. ¿Podría agendar una visita?'
+    },
+    'casa-lomas': {
+      titulo: 'Casa Familiar — Lomas de Morelia',
+      tipo: 'Renta', precio: '$12,000', moneda: 'MXN / mes',
+      colonia: 'Lomas de Morelia',
+      img: '/componentesdemarca/propiedades/casa-lomas.jpeg',
+      recamaras: 4, banos: 3, m2: 220,
+      descripcion: 'Amplia casa en fraccionamiento privado con vigilancia 24/7. Sala, comedor, cocina equipada, área de servicio, jardín y dos lugares de estacionamiento techado. Perfecta para familia grande. Cerca de colegios, supermercados y vías principales.',
+      amenidades: ['Fraccionamiento privado', 'Vigilancia 24/7', 'Jardín', '2 estacionamientos techados', 'Cocina equipada', 'Área de servicio', 'Cerca de colegios', 'Vías principales'],
+      wa: 'Hola, me interesa la Casa Familiar en Lomas de Morelia en renta a $12,000/mes. ¿Podría agendar una visita?'
+    },
+    'casa-americas': {
+      titulo: 'Casa — Privada Las Américas',
+      tipo: 'Venta', precio: '$2,900,000', moneda: 'MXN',
+      colonia: 'Las Américas, Morelia',
+      img: '/componentesdemarca/propiedades/casa-lasamericas.jpeg',
+      recamaras: 3, banos: 2, m2: 145,
+      descripcion: 'Casa en privada nueva con acceso controlado. Diseño moderno, sala y comedor en planta baja, recámaras en planta alta con recámara principal con baño completo y walk-in closet. Cocina integral con isla. Zona residencial tranquila con parque.',
+      amenidades: ['Acceso controlado', 'Walk-in closet', 'Cocina con isla', 'Diseño moderno', 'Parque privado', 'Recámara principal con baño', 'Planta alta + baja', 'Zona tranquila'],
+      wa: 'Hola, me interesa la Casa en Privada Las Américas a $2,900,000 MXN. ¿Podría agendar una visita?'
+    },
+    'depa-ejecutivo': {
+      titulo: 'Depto. Ejecutivo — Vista Bella',
+      tipo: 'Renta', precio: '$8,500', moneda: 'MXN / mes',
+      colonia: 'Vista Bella, Morelia',
+      img: '/componentesdemarca/propiedades/depa-ejecutivo.jpeg',
+      recamaras: 1, banos: 1, m2: 55,
+      descripcion: 'Departamento ejecutivo amueblado en zona corporativa de Morelia. Internet de alta velocidad, gimnasio en el edificio, seguridad 24 horas y estacionamiento. Ideal para ejecutivos o profesionistas. A cinco minutos del centro empresarial.',
+      amenidades: ['Amueblado', 'Internet de alta velocidad', 'Gimnasio en edificio', 'Seguridad 24 h', 'Estacionamiento', 'Zona corporativa', 'A 5 min del centro empresarial', 'Disponible de inmediato'],
+      wa: 'Hola, me interesa el Departamento Ejecutivo en Vista Bella en renta a $8,500/mes. ¿Podría agendar una visita?'
+    },
+    'local-centro': {
+      titulo: 'Local Comercial — Centro',
+      tipo: 'Venta', precio: '$3,500,000', moneda: 'MXN',
+      colonia: 'Centro, Morelia',
+      img: '/componentesdemarca/propiedades/local-renta.jpeg',
+      recamaras: null, banos: 1, m2: 90,
+      descripcion: 'Local comercial en una de las calles de mayor afluencia del centro de Morelia. Planta abierta sin divisiones, altura de techo de 4 metros, fachada con ventanal de exhibición. Ideal para tienda, restaurante, consultorio o franquicia. Escrituras en orden, entrega inmediata.',
+      amenidades: ['Alta afluencia peatonal', 'Planta abierta', 'Techo de 4 m de altura', 'Ventanal de exhibición', 'Escrituras en orden', 'Entrega inmediata', 'Uso de suelo comercial', 'Accesibilidad total'],
+      wa: 'Hola, me interesa el Local Comercial en el Centro de Morelia a $3,500,000 MXN. ¿Podría agendar una visita?'
+    }
+  };
+
+  function openProp(id) {
+    const p = PROPIEDADES[id];
+    if (!p) return;
+    const modal = document.getElementById('prop-modal');
+
+    // Hero
+    document.getElementById('pm-hero-img').src = p.img;
+    document.getElementById('pm-hero-img').alt = p.titulo;
+    document.getElementById('pm-hero-title').textContent = p.titulo;
+    document.getElementById('pm-colonia-txt').textContent = p.colonia;
+
+    // Nav
+    const badge = document.getElementById('pm-nav-badge');
+    badge.textContent = p.tipo;
+    badge.className = (p.tipo === 'Venta' ? 'venta' : 'renta');
+    document.getElementById('pm-nav-title').textContent = p.titulo;
+    document.getElementById('pm-nav-price').textContent = p.precio + ' ' + p.moneda;
+
+    // Specs strip
+    const recSpec = document.getElementById('pm-spec-rec');
+    if (p.recamaras) {
+      recSpec.style.display = '';
+      document.getElementById('pm-rec-val').textContent = p.recamaras;
+    } else {
+      recSpec.style.display = 'none';
+    }
+    document.getElementById('pm-ban-val').textContent = p.banos;
+    document.getElementById('pm-m2-val').textContent = p.m2 + ' m²';
+    document.getElementById('pm-price-val').textContent = p.precio;
+    document.getElementById('pm-moneda-label').textContent = p.moneda;
+
+    // CTA card
+    document.getElementById('pm-cta-precio').textContent = p.precio;
+    document.getElementById('pm-cta-moneda').textContent = 'En ' + p.tipo + ' · ' + p.moneda;
+
+    // Description
+    document.getElementById('pm-desc').textContent = p.descripcion;
+
+    // Amenidades
+    const grid = document.getElementById('pm-amenidades-grid');
+    grid.innerHTML = p.amenidades.map(a =>
+      `<div class="pm-amenidad">
+         <svg class="pm-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+         ${a}
+       </div>`
+    ).join('');
+
+    // WhatsApp links
+    const waUrl = 'https://wa.me/524432158890?text=' + encodeURIComponent(p.wa);
+    document.getElementById('pm-wa-btn').href = waUrl;
+    document.getElementById('pm-wa-mob').href = waUrl;
+
+    // Open
+    modal.classList.add('is-open');
+    modal.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    if (typeof lenis !== 'undefined') lenis.stop();
+    history.pushState({ prop: id }, '', '#prop-' + id);
+    document.getElementById('pm-close').focus();
+  }
+
+  function closeProp() {
+    const modal = document.getElementById('prop-modal');
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (typeof lenis !== 'undefined') lenis.start();
+    if (history.state && history.state.prop) history.back();
+  }
+
+  document.querySelectorAll('.pc-inner[data-prop]').forEach(el => {
+    el.addEventListener('click', () => openProp(el.dataset.prop));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProp(el.dataset.prop); }
+    });
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', 'Ver detalle de ' + (el.querySelector('.pc-title')?.textContent || ''));
+  });
+
+  window.addEventListener('popstate', () => {
+    const modal = document.getElementById('prop-modal');
+    if (modal.classList.contains('is-open')) {
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (typeof lenis !== 'undefined') lenis.start();
+    }
+  });
+
+  if (location.hash.startsWith('#prop-')) {
+    const id = location.hash.replace('#prop-', '');
+    if (PROPIEDADES[id]) openProp(id);
+  }
+
+</script>
+
+</body>
+</html>
