@@ -52,6 +52,7 @@
       overflow-x: hidden;
       cursor: none;
     }
+    a, button { cursor: none; }
 
     /* Skip link */
     .skip-link {
@@ -1120,7 +1121,7 @@
       </span>
     </a>
 
-    <ul id="nav-links" style="display:flex;align-items:center;gap:2.25rem;list-style:none" class="hidden lg:flex">
+    <ul id="nav-links" style="align-items:center;gap:2.25rem;list-style:none" class="hidden lg:flex">
       <li><a href="#inicio"      class="nav-link">Inicio</a></li>
       <li><a href="#servicios"   class="nav-link">Servicios</a></li>
       <li><a href="#propiedades" class="nav-link">Propiedades</a></li>
@@ -1898,18 +1899,11 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── 1. Scroll setup ──
-     Desktop (pointer:fine) → scroll nativo, ScrollTrigger trabaja directo con window.
-     Mobile/touch           → Lenis para scroll suave táctil.
+     Scroll nativo en todos los dispositivos (no Lenis en móvil — interfería con scroll del modal).
   */
   const isPointerFine = window.matchMedia('(pointer: fine)').matches;
-  let lenis = null;
+  let lenis = null; // siempre null; referencias legacy no-op
   gsap.ticker.lagSmoothing(0);
-
-  if (!isPointerFine) {
-    lenis = new Lenis({ lerp: 0.10, touchMultiplier: 1.20 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-  }
   gsap.registerPlugin(ScrollTrigger);
 
   /* ── 2. Custom cursor (desktop/mouse only) ── */
